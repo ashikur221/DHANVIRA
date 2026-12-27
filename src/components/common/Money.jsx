@@ -8,9 +8,8 @@ export function Money({ value, currency, sign = false, className }) {
   const formatted = formatCurrency(value, cur)
   return (
     <span className={cn('tnum font-medium', className)}>
-      {sign && value > 0 ? '+' : sign && value < 0 ? '−' : ''}
-      {formatted.replace('−', '')}
-      {value < 0 ? ' Dr' : ''}
+      {sign && value > 0 ? '+' : ''}
+      {formatted}
     </span>
   )
 }
