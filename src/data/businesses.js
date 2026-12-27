@@ -1,0 +1,26 @@
+export const businesses = [
+  {
+    id: 'biz-sharma',
+    name: 'Sharma Textiles & Fabrics',
+    tagline: 'Heritage fabrics, handlooms & dress material',
+    type: 'Retail',
+    city: 'Johari Bazaar, Jaipur',
+    gstin: '08AABCS1234F1Z5',
+    owner: 'Ashikur Rahman',
+    since: '2016',
+    color: '#123d32',
+    status: 'active',
+  },
+  {
+    id: 'biz-agro',
+    name: 'Marwar Agro Exports',
+    tagline: 'Bulk procurement of pulses, spices & millets',
+    type: 'Wholesale / Agri-trade',
+    city: 'Sardarpura, Jodhpur',
+    gstin: '08AABCM5678K1Z2',
+    owner: 'Ashikur Rahman',
+    since: '2021',
+    color: '#6e2635',
+    status: 'active',
+  },
+]
