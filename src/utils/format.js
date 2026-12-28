@@ -5,9 +5,11 @@ export const uid = () =>
 
 export const parseDate = (d) => (typeof d === 'string' ? parseISO(d) : d)
 
-const CURRENCY_SYMBOLS = { INR: '₹', USD: '$', EUR: '€', GBP: '£' }
+const CURRENCY_SYMBOLS = { BDT: '৳', INR: '₹', USD: '$', EUR: '€', GBP: '£' }
 
-export function formatCurrency(amount, currency = 'INR', opts = {}) {
+export const CURRENCY_SYMBOLS_MAP = CURRENCY_SYMBOLS
+
+export function formatCurrency(amount, currency = 'BDT', opts = {}) {
   const n = Number(amount) || 0
   const abs = Math.abs(n)
   const symbol = CURRENCY_SYMBOLS[currency] || currency

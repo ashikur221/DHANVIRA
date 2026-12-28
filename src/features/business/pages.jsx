@@ -8,7 +8,7 @@ import { PageHeader } from '../../components/common/PageHeader'
 import { StatCard } from '../../components/common/StatCard'
 import { Card, CardHeader } from '../../components/common/Card'
 import { ChartCard } from '../../components/charts/ChartCard'
-import { useChartColors } from '../../components/charts/chartTheme'
+import { useChartColors, compactCurrency } from '../../components/charts/chartTheme'
 import { TransactionLedger } from '../../components/finance/TransactionLedger'
 import { Modal } from '../../components/common/Modal'
 import { FormField, TextInput } from '../../components/forms/FormField'
@@ -65,7 +65,7 @@ export function BusinessOverview() {
         <StatCard label="Total Business Value" value={fin.businessValue} icon={Building2} tone="burgundy" />
         <StatCard label="Revenue — this month" value={fin.mBIncome} icon={FileBarChart} tone="heritage" />
         <StatCard label="Profit — this month" value={fin.businessProfit} icon={ArrowRight} tone="gold" />
-        <StatCard label="Net Receivables" value={fin.receivables - fin.payables} icon={Building2} tone="light" sub={`₹${formatCurrency(fin.receivables, settings.currency)} in · ₹${formatCurrency(fin.payables, settings.currency)} out`} />
+        <StatCard label="Net Receivables" value={fin.receivables - fin.payables} icon={Building2} tone="light" sub={`Receivable ${formatCurrency(fin.receivables, settings.currency)} in · Payable ${formatCurrency(fin.payables, settings.currency)} out`} />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
@@ -103,7 +103,7 @@ export function BusinessOverview() {
             <BarChart data={combo} margin={{ top: 8, right: 12, left: 0, bottom: 0 }} barGap={3}>
               <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={compactCurrency} width={52} />
+              <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={(v) => compactCurrency(v, settings.currency)} width={52} />
               <Tooltip contentStyle={{ background: colors.tooltipBg, border: `1px solid ${colors.tooltipBorder}`, borderRadius: 10, fontSize: 12 }} formatter={(v) => formatCurrency(v, settings.currency)} cursor={{ fill: 'rgba(197,161,91,0.08)' }} />
               <Legend iconType="circle" iconSize={8} formatter={(v) => <span style={{ fontSize: 11, color: colors.text }}>{v}</span>} />
               <Bar dataKey="Revenue" fill={colors.heritageSoft} radius={[4, 4, 0, 0]} maxBarSize={20} />
@@ -150,7 +150,7 @@ export function BusinessOverview() {
 
 /* ---------------- Businesses CRUD ---------------- */
 export function BusinessesPage() {
-  const { db, addItem, updateItem, removeItem, toast } = useStore()
+  const { db, settings, addItem, updateItem, removeItem, toast } = useStore()
   const fin = useFinance()
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
@@ -202,11 +202,11 @@ export function BusinessesPage() {
                 {[
                   ['Entries', tx.length],
                   ['Net value', assets - liab],
-                  ['GSTIN', b.gstin || '—'],
+                  ['BIN', b.gstin || '—'],
                 ].map(([l, v]) => (
                   <div key={l} className="bg-[var(--surface-2)] rounded-lg py-2 px-1">
                     <p className="text-[0.62rem] uppercase tracking-wider text-[var(--text-faint)]">{l}</p>
-                    <p className="text-xs font-semibold tnum truncate">{typeof v === 'number' && l === 'Net value' ? formatCurrency(v, 'INR') : v}</p>
+                    <p className="text-xs font-semibold tnum truncate">{typeof v === 'number' && l === 'Net value' ? formatCurrency(v, settings.currency) : v}</p>
                   </div>
                 ))}
               </div>
@@ -231,7 +231,7 @@ export function BusinessesPage() {
             <FormField label="City"><TextInput value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></FormField>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <FormField label="GSTIN"><TextInput value={f.gstin} onChange={(e) => setF({ ...f, gstin: e.target.value })} /></FormField>
+            <FormField label="BIN / Tax ID"><TextInput value={f.gstin} onChange={(e) => setF({ ...f, gstin: e.target.value })} /></FormField>
             <FormField label="Since"><TextInput value={f.since} onChange={(e) => setF({ ...f, since: e.target.value })} placeholder="2016" /></FormField>
           </div>
         </div>

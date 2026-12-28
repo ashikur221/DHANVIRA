@@ -20,7 +20,7 @@ export function SettingsPage() {
   }
 
   const exportData = () => {
-    const raw = localStorage.getItem('dhanvira-db-v1')
+    const raw = localStorage.getItem('dhanvira-db-v2')
     const blob = new Blob([raw || '{}'], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
@@ -99,6 +99,7 @@ export function SettingsPage() {
         <div className="px-5 pb-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField label="Currency">
             <SelectInput value={settings.currency} onChange={(e) => updateSettings({ currency: e.target.value })}>
+              <option value="BDT">BDT — ৳ Bangladeshi Taka</option>
               <option value="INR">INR — ₹ Indian Rupee</option>
               <option value="USD">USD — $ US Dollar</option>
               <option value="EUR">EUR — € Euro</option>

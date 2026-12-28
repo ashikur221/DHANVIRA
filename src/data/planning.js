@@ -16,7 +16,7 @@ export const goals = [
   { id: 'goal-2', name: 'House Down Payment', description: 'Additional corpus for property purchase', target: 2500000, current: 600000, targetDate: '2030-12-31', icon: 'home', color: '#6e2635', monthly: 40000 },
   { id: 'goal-3', name: "Children's Education", description: 'Higher education corpus for both kids', target: 2000000, current: 450000, targetDate: '2032-06-30', icon: 'graduation-cap', color: '#c5a15b', monthly: 30000 },
   { id: 'goal-4', name: 'Business Equipment', description: 'Point-of-sale & display upgrades', target: 350000, current: 140000, targetDate: '2027-03-31', icon: 'briefcase', color: '#3d5a80', monthly: 25000 },
-  { id: 'goal-5', name: 'Family Vacation — Goa', description: 'Annual family trip', target: 150000, current: 60000, targetDate: '2027-02-28', icon: 'palmtree', color: '#9a6b1f', monthly: 15000 },
+  { id: 'goal-5', name: 'Family Vacation — Cox\u2019s Bazar', description: 'Annual family trip', target: 150000, current: 60000, targetDate: '2027-02-28', icon: 'palmtree', color: '#9a6b1f', monthly: 15000 },
   { id: 'goal-6', name: 'Vehicle Upgrade', description: 'Next car down-payment fund', target: 800000, current: 200000, targetDate: '2028-01-31', icon: 'car', color: '#55503f', monthly: 20000 },
 ]
 

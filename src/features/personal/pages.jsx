@@ -63,7 +63,7 @@ export function PersonalOverview() {
             <BarChart data={monthly} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
               <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={compactCurrency} width={52} />
+              <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={(v) => compactCurrency(v, settings.currency)} width={52} />
               <Tooltip contentStyle={{ background: colors.tooltipBg, border: `1px solid ${colors.tooltipBorder}`, borderRadius: 10, fontSize: 12 }} formatter={(v) => formatCurrency(v, settings.currency)} cursor={{ fill: 'rgba(197,161,91,0.08)' }} />
               <Bar dataKey="value" fill={colors.heritage} radius={[4, 4, 0, 0]} maxBarSize={26} name="Net" />
             </BarChart>
@@ -255,7 +255,7 @@ export function BudgetsPage() {
           <Card className="relative w-full max-w-sm p-5">
             <h3 className="font-display text-xl font-semibold mb-1">Edit Budget</h3>
             <p className="text-sm text-[var(--text-soft)] mb-4">{editing.category} — monthly limit</p>
-            <label className="label">Monthly limit (₹)</label>
+            <label className="label">Monthly limit</label>
             <input className="input" type="number" min="1" value={limit} onChange={(e) => setLimit(e.target.value)} autoFocus />
             <div className="flex justify-end gap-2 mt-4">
               <button className="btn btn-outline" onClick={() => setEditing(null)}>Cancel</button>

@@ -10,7 +10,7 @@ import { notifications } from '../data/notifications'
 import { familyMembers, familyActivity, familyBudgets } from '../data/family'
 import { uid } from '../utils/format'
 
-const DB_KEY = 'dhanvira-db-v1'
+const DB_KEY = 'dhanvira-db-v3'
 
 const defaults = {
   transactions,
@@ -31,9 +31,9 @@ const defaults = {
   settings: {
     profileName: 'Ashikur Rahman',
     email: 'ashikur@dhanvira.demo',
-    currency: 'INR',
+    currency: 'BDT',
     dateFormat: 'dd MMM yyyy',
-    language: 'en',
+    language: 'bn',
     theme: 'light',
   },
 }

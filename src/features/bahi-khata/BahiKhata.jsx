@@ -18,7 +18,7 @@ import { cn } from '../../utils/cn'
 const today = () => new Date().toISOString().slice(0, 10)
 
 export function BahiKhata() {
-  const { db, addItem, toast } = useStore()
+  const { db, settings, addItem, toast } = useStore()
   const [tab, setTab] = useState('parties') // parties | register | cashbook
   const [partyId, setPartyId] = useState('')
   const [query, setQuery] = useState('')
@@ -167,9 +167,9 @@ export function BahiKhata() {
                           <td className="font-semibold text-[var(--color-heritage)] dark:text-[#9fd8c4]">{p.name}</td>
                           <td><Badge tone={p.type === 'customer' ? 'emerald' : 'blue'}>{p.type}</Badge></td>
                           <td className="text-[var(--text-soft)]">{db.businesses.find((b) => b.id === p.businessId)?.name || '—'}</td>
-                          <td className="text-right debit tnum">{d ? formatCurrency(d, 'INR') : '—'}</td>
-                          <td className="text-right credit tnum">{c ? formatCurrency(c, 'INR') : '—'}</td>
-                          <td className="text-right tnum font-bold">{formatCurrency(Math.abs(bal), 'INR')} {bal > 0 ? (p.type === 'customer' ? 'Dr' : 'Cr') : ''}</td>
+                          <td className="text-right debit tnum">{d ? formatCurrency(d, settings.currency) : '—'}</td>
+                          <td className="text-right credit tnum">{c ? formatCurrency(c, settings.currency) : '—'}</td>
+                          <td className="text-right tnum font-bold">{formatCurrency(Math.abs(bal), settings.currency)} {bal > 0 ? (p.type === 'customer' ? 'Dr' : 'Cr') : ''}</td>
                         </tr>
                       )
                     })}
@@ -196,8 +196,8 @@ export function BahiKhata() {
                     <td className="whitespace-nowrap">{formatDate(e.date)}</td>
                     <td className="font-medium">{e.partyName}</td>
                     <td className="text-[var(--text-soft)]">{e.particulars}</td>
-                    <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, 'INR') : '—'}</td>
-                    <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, 'INR') : '—'}</td>
+                    <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, settings.currency) : '—'}</td>
+                    <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, settings.currency) : '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -208,7 +208,7 @@ export function BahiKhata() {
 
       {tab === 'cashbook' && (
         <Card className="ornament-frame overflow-hidden">
-          <CardHeader title="Cashbook" subtitle={`Running balance: ${formatCurrency(cbBal, 'INR')}`} />
+          <CardHeader title="Cashbook" subtitle={`Running balance: ${formatCurrency(cbBal, settings.currency)}`} />
           <div className="table-wrap">
             <table className="table ledger">
               <thead>
@@ -219,8 +219,8 @@ export function BahiKhata() {
                   <tr key={e.id}>
                     <td className="whitespace-nowrap">{formatDate(e.date)}</td>
                     <td>{e.particulars}</td>
-                    <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, 'INR') : '—'}</td>
-                    <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, 'INR') : '—'}</td>
+                    <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, settings.currency) : '—'}</td>
+                    <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, settings.currency) : '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -248,8 +248,8 @@ export function BahiKhata() {
           <FormField label="Date"><TextInput type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></FormField>
           <FormField label="Particulars" required><TextInput value={f.particulars} onChange={(e) => setF({ ...f, particulars: e.target.value })} placeholder="e.g. Credit sale — silk lot" /></FormField>
           <div className="grid grid-cols-2 gap-3">
-            <FormField label="Debit (₹)"><TextInput type="number" min="0" value={f.debit} onChange={(e) => setF({ ...f, debit: e.target.value, credit: f.debit ? '' : f.credit })} placeholder="0" /></FormField>
-            <FormField label="Credit (₹)"><TextInput type="number" min="0" value={f.credit} onChange={(e) => setF({ ...f, credit: e.target.value, debit: f.credit ? '' : f.debit })} placeholder="0" /></FormField>
+            <FormField label="Debit"><TextInput type="number" min="0" value={f.debit} onChange={(e) => setF({ ...f, debit: e.target.value, credit: f.debit ? '' : f.credit })} placeholder="0" /></FormField>
+            <FormField label="Credit"><TextInput type="number" min="0" value={f.credit} onChange={(e) => setF({ ...f, credit: e.target.value, debit: f.credit ? '' : f.debit })} placeholder="0" /></FormField>
           </div>
           <p className="text-[0.7rem] text-[var(--text-faint)]">Customers: debit raises receivable, credit is a receipt. Suppliers: credit raises payable, debit is a payment.</p>
         </div>
@@ -277,14 +277,14 @@ function LedgerTable({ rows, partyType, closing }) {
             <tr key={e.id}>
               <td className="whitespace-nowrap">{formatDate(e.date)}</td>
               <td>{e.particulars}</td>
-              <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, 'INR') : '—'}</td>
-              <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, 'INR') : '—'}</td>
-              <td className="text-right tnum font-semibold">{formatCurrency(Math.abs(e.balance), 'INR')} {e.balance >= 0 ? (isCust ? 'Dr' : 'Cr') : '—'}</td>
+              <td className="text-right debit tnum">{e.debit ? formatCurrency(e.debit, settings.currency) : '—'}</td>
+              <td className="text-right credit tnum">{e.credit ? formatCurrency(e.credit, settings.currency) : '—'}</td>
+              <td className="text-right tnum font-semibold">{formatCurrency(Math.abs(e.balance), settings.currency)} {e.balance >= 0 ? (isCust ? 'Dr' : 'Cr') : '—'}</td>
             </tr>
           ))}
           <tr className="row-head">
             <td colSpan={4} className="text-right font-bold">Closing Balance</td>
-            <td className="text-right tnum font-bold">{formatCurrency(Math.abs(closing), 'INR')} {closing >= 0 ? (isCust ? 'Dr' : 'Cr') : ''}</td>
+            <td className="text-right tnum font-bold">{formatCurrency(Math.abs(closing), settings.currency)} {closing >= 0 ? (isCust ? 'Dr' : 'Cr') : ''}</td>
           </tr>
         </tbody>
       </table>

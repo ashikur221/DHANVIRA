@@ -14,7 +14,7 @@ export function TransactionForm({ open, onClose, onSubmit, initial, mode = 'expe
 
   const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm({
     defaultValues: {
-      date: today(), description: '', category: '', amount: '', method: 'upi',
+      date: today(), description: '', category: '', amount: '', method: 'bkash',
       accountId: '', businessId: '', scope: fixedScope || 'personal', type: isIncome ? 'income' : 'expense',
     },
   })
@@ -28,7 +28,7 @@ export function TransactionForm({ open, onClose, onSubmit, initial, mode = 'expe
         description: initial?.description || '',
         category: initial?.category || '',
         amount: initial?.amount ?? '',
-        method: initial?.method || 'upi',
+        method: initial?.method || 'bkash',
         accountId: initial?.accountId || '',
         businessId: initial?.businessId || db.businesses[0]?.id || '',
         scope: fixedScope || initial?.scope || 'personal',
@@ -92,7 +92,7 @@ export function TransactionForm({ open, onClose, onSubmit, initial, mode = 'expe
           <FormField label="Date" required error={errors.date?.message}>
             <TextInput type="date" {...register('date', { required: 'Date is required' })} />
           </FormField>
-          <FormField label="Amount (₹)" required error={errors.amount?.message}>
+          <FormField label="Amount" required error={errors.amount?.message}>
             <TextInput
               type="number" min="1" step="0.01" placeholder="0.00"
               {...register('amount', { required: 'Amount is required', min: { value: 1, message: 'Enter a valid amount' } })}

@@ -126,7 +126,7 @@ export function SavingsPage() {
           <FormField label="Goal name" required><TextInput value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="e.g. Emergency Fund" /></FormField>
           <FormField label="Description"><TextInput value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></FormField>
           <div className="grid grid-cols-3 gap-3">
-            <FormField label="Target (₹)" required><TextInput type="number" min="1" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></FormField>
+            <FormField label="Target" required><TextInput type="number" min="1" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></FormField>
             <FormField label="Monthly save"><TextInput type="number" min="0" value={f.monthly} onChange={(e) => setF({ ...f, monthly: e.target.value })} /></FormField>
             <FormField label="Target date"><TextInput type="date" value={f.targetDate} onChange={(e) => setF({ ...f, targetDate: e.target.value })} /></FormField>
           </div>
@@ -150,7 +150,7 @@ export function SavingsPage() {
       <Modal open={!!contributing} onClose={() => setContributing(null)} title={`Contribute — ${contributing?.name}`} footer={
         <><button className="btn btn-outline" onClick={() => setContributing(null)}>Cancel</button><button className="btn btn-primary" onClick={contribute}>Add funds</button></>
       }>
-        <FormField label="Amount (₹)" required>
+        <FormField label="Amount" required>
           <TextInput type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" autoFocus />
         </FormField>
         {contributing && (

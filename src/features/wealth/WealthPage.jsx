@@ -167,7 +167,7 @@ export function WealthPage() {
                 </defs>
                 <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={compactCurrency} width={56} />
+                <YAxis tick={{ fontSize: 11, fill: colors.axis }} axisLine={false} tickLine={false} tickFormatter={(v) => compactCurrency(v, settings.currency)} width={56} />
                 <Tooltip contentStyle={{ background: colors.tooltipBg, border: `1px solid ${colors.tooltipBorder}`, borderRadius: 10, fontSize: 12 }} formatter={(v) => formatCurrency(v, settings.currency)} />
                 <Area type="monotone" dataKey="value" stroke={colors.gold} strokeWidth={2.2} fill="url(#nwFill)" name="Net Worth" />
               </AreaChart>
@@ -255,7 +255,7 @@ function RecordForm({ kind, item, onClose, onSubmit }) {
               {(isAsset ? assetCategories : liabilityCategories).map((c) => <option key={c}>{c}</option>)}
             </SelectInput>
           </FormField>
-          <FormField label="Value (₹)" required><TextInput type="number" min="0" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} /></FormField>
+          <FormField label="Value" required><TextInput type="number" min="0" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} /></FormField>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <FormField label="Scope">

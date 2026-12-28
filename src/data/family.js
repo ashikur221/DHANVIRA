@@ -9,7 +9,7 @@ export const familyMembers = [
 export const familyActivity = [
   { id: 'fa-1', memberId: 'fam-1', text: 'Added expense — Family dinner, Heritage', amount: -3200, time: '2026-12-16' },
   { id: 'fa-2', memberId: 'fam-1', text: 'Business drawing recorded', amount: 140000, time: '2026-12-05' },
-  { id: 'fa-3', memberId: 'fam-2', text: 'Groceries — More Supermarket', amount: -7400, time: '2026-12-04' },
+  { id: 'fa-3', memberId: 'fam-2', text: 'Groceries — Shwapno', amount: -7400, time: '2026-12-04' },
   { id: 'fa-4', memberId: 'fam-3', text: 'Tuition fee — maths batch', amount: -6000, time: '2026-09-16' },
   { id: 'fa-5', memberId: 'fam-1', text: 'Goal contribution — Emergency Fund', amount: 25000, time: '2026-12-10' },
   { id: 'fa-6', memberId: 'fam-5', text: 'Pension credited', amount: 42000, time: '2026-12-01' },

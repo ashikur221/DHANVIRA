@@ -22,8 +22,11 @@ export function useChartColors() {
   }
 }
 
-export const compactCurrency = (v) => {
-  if (Math.abs(v) >= 100000) return `₹${(v / 100000).toFixed(1)}L`
-  if (Math.abs(v) >= 1000) return `₹${(v / 1000).toFixed(0)}k`
-  return `₹${v}`
+import { CURRENCY_SYMBOLS_MAP } from '../../utils/format'
+
+export const compactCurrency = (v, currency = 'BDT') => {
+  const s = CURRENCY_SYMBOLS_MAP[currency] || currency
+  if (Math.abs(v) >= 100000) return `${s}${(v / 100000).toFixed(1)}L`
+  if (Math.abs(v) >= 1000) return `${s}${(v / 1000).toFixed(0)}k`
+  return `${s}${v}`
 }
