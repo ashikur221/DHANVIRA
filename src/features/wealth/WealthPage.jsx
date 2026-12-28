@@ -147,7 +147,7 @@ export function WealthPage() {
               <div className="divider-gold my-5" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-faint)] mb-3">Liabilities</h4>
               <ul className="space-y-2">
-                {liabBreakdown.map(([name, value]) => (
+                {liabBreakdown.map(({ name, value }) => (
                   <li key={name} className="flex justify-between text-sm">
                     <span className="text-[var(--text-soft)]">{name}</span>
                     <span className="tnum font-medium">{formatCurrency(value, settings.currency)}</span>
