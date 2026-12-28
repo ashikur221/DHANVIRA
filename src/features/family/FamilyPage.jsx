@@ -10,11 +10,13 @@ import { Modal } from '../../components/common/Modal'
 import { FormField, TextInput } from '../../components/forms/FormField'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { useStore } from '../../context/AppContext'
-import { timeAgo } from '../../utils/format'
+import { useFinance } from '../../hooks/useFinance'
+import { formatCurrency, timeAgo } from '../../utils/format'
 import { sum } from '../../utils/calc'
 
 export function FamilyPage() {
   const { db, settings, addItem, updateItem, removeItem, toast } = useStore()
+  const fin = useFinance()
   const [memberForm, setMemberForm] = useState(false)
   const [editing, setEditing] = useState(null)
   const [deleting, setDeleting] = useState(null)
