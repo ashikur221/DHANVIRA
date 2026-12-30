@@ -37,9 +37,9 @@ export function WealthPage() {
   const businessNet = fin.businessValue
   const alloc = useMemo(() => {
     const map = {}
-    db.assets.forEach((a) => { map[a.category] = (map[a.category] || 0) + a.value })
+    db.assets.forEach((a) => { map[a.category] = (map[a.category] || 0) + fin.accountAssetValue(a) })
     return Object.entries(map).sort((a, b) => b[1] - a[1]).map(([name, value]) => ({ name, value }))
-  }, [db.assets])
+  }, [db.assets, fin])
   const allocTotal = sum(alloc, (a) => a.value)
 
   const liabBreakdown = useMemo(() => {
@@ -48,8 +48,8 @@ export function WealthPage() {
     return Object.entries(map).sort((a, b) => b[1] - a[1]).map(([name, value]) => ({ name, value }))
   }, [db.liabilities])
 
-  const estimatedTotal = sum(db.assets.filter((a) => a.estimated), (a) => a.value)
-  const verifiedTotal = sum(db.assets.filter((a) => !a.estimated), (a) => a.value)
+  const estimatedTotal = sum(db.assets.filter((a) => a.estimated), fin.accountAssetValue)
+  const verifiedTotal = sum(db.assets.filter((a) => !a.estimated), fin.accountAssetValue)
 
   const openForm = (kind, item) => setForm({ kind, item })
   const saveForm = (data) => {
@@ -180,6 +180,7 @@ export function WealthPage() {
         <RecordTable
           kind={tab === 'assets' ? 'asset' : 'liability'}
           items={tab === 'assets' ? db.assets : db.liabilities}
+          valueOf={tab === 'assets' ? fin.accountAssetValue : (i) => Number(i.value) || 0}
           onEdit={(item) => openForm(tab === 'assets' ? 'asset' : 'liability', item)}
           onDelete={(item) => setDeleting({ kind: tab === 'assets' ? 'asset' : 'liability', item })}
         />
@@ -192,10 +193,10 @@ export function WealthPage() {
   )
 }
 
-function RecordTable({ kind, items, onEdit, onDelete }) {
+function RecordTable({ kind, items, onEdit, onDelete, valueOf = (i) => Number(i.value) || 0 }) {
   const { db, settings } = useStore()
   const isAsset = kind === 'asset'
-  const total = sum(items, (i) => i.value)
+  const total = sum(items, valueOf)
   return (
     <Card>
       <CardHeader title={isAsset ? 'Assets' : 'Liabilities'} subtitle={`${items.length} records · total ${formatCurrency(total, settings.currency)}`} />
@@ -215,11 +216,13 @@ function RecordTable({ kind, items, onEdit, onDelete }) {
                   <td><Badge tone="sand">{i.category}</Badge></td>
                   <td className="text-[var(--text-soft)] capitalize">{i.scope}{i.businessId ? ` · ${db.businesses.find((b) => b.id === i.businessId)?.name || ''}` : ''}</td>
                   <td>
-                    {isAsset && i.estimated
-                      ? <Badge tone="amber">Estimated</Badge>
-                      : <Badge tone="emerald">{isAsset ? 'Verified' : 'Recorded'}</Badge>}
+                    {isAsset && i.dynamic
+                      ? <Badge tone="blue">Live · Accounts</Badge>
+                      : isAsset && i.estimated
+                        ? <Badge tone="amber">Estimated</Badge>
+                        : <Badge tone="emerald">{isAsset ? 'Verified' : 'Recorded'}</Badge>}
                   </td>
-                  <td className="text-right tnum font-semibold"><Money value={i.value} /></td>
+                  <td className="text-right tnum font-semibold"><Money value={valueOf(i)} /></td>
                   <td className="text-right whitespace-nowrap">
                     <button className="btn btn-ghost btn-icon btn-sm" onClick={() => onEdit(i)} aria-label="Edit"><Pencil size={14} /></button>
                     <button className="btn btn-ghost btn-icon btn-sm" onClick={() => onDelete(i)} aria-label="Delete"><Trash2 size={14} /></button>

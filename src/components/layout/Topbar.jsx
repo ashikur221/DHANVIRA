@@ -1,4 +1,4 @@
-import { Bell, Menu, Moon, Sun } from 'lucide-react'
+import { Bell, Menu, Moon, Sun, LogOut } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../../context/AppContext'
 import { formatDate } from '../../utils/format'
@@ -9,6 +9,7 @@ const titles = [
   { match: /^\/personal\/income/, title: 'Income Management' },
   { match: /^\/personal\/expenses/, title: 'Expense Management' },
   { match: /^\/personal\/accounts/, title: 'Accounts & Wallets' },
+  { match: /^\/personal\/cash/, title: 'Cash in Hand' },
   { match: /^\/personal\/budgets/, title: 'Budget Management' },
   { match: /^\/personal\/savings/, title: 'Savings' },
   { match: /^\/personal/, title: 'Personal Finance' },
@@ -27,11 +28,13 @@ const titles = [
   { match: /^\/reports/, title: 'Reports & Analytics' },
   { match: /^\/family/, title: 'Family Management' },
   { match: /^\/alerts/, title: 'Smart Alerts' },
+  { match: /^\/tasks/, title: 'Notebook' },
+  { match: /^\/vault/, title: 'Secure Vault' },
   { match: /^\/settings/, title: 'Settings' },
 ]
 
 export function Topbar() {
-  const { setMobileNavOpen, theme, updateSettings, unreadCount, settings } = useStore()
+  const { setMobileNavOpen, theme, updateSettings, unreadCount, settings, apiEnabled, session, logout } = useStore()
   const location = useLocation()
   const navigate = useNavigate()
   const current = titles.find((t) => t.match.test(location.pathname))
@@ -84,6 +87,17 @@ export function Topbar() {
           </div>
           <span className="hidden md:block text-sm font-medium text-[var(--text)]">{settings.profileName.split(' ')[0]}</span>
         </button>
+
+        {apiEnabled && session?.accessToken && (
+          <button
+            className="btn btn-ghost btn-icon"
+            onClick={async () => { await logout(); navigate('/login') }}
+            aria-label="Sign out"
+            title="Sign out"
+          >
+            <LogOut size={17} />
+          </button>
+        )}
       </div>
     </header>
   )

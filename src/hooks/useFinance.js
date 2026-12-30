@@ -26,11 +26,34 @@ export function useFinance(range) {
     const mBIncome = sum(mBusiness.filter((t) => t.type === 'income'), (t) => t.amount)
     const mBExpense = sum(mBusiness.filter((t) => t.type === 'expense'), (t) => t.amount)
 
-    const cashAccounts = accounts.filter((a) => a.scope === 'personal')
+    const cashAccounts = accounts.filter((a) => a.scope === 'personal' && a.status !== 'archived')
     const availableCash = sum(cashAccounts, (a) => a.balance)
 
-    const personalAssets = sum(assets.filter((a) => a.scope === 'personal'), (a) => a.value)
-    const businessAssets = sum(assets.filter((a) => a.scope === 'business'), (a) => a.value)
+    // ---- account balances (manual accounts; archived excluded) ----
+    const groupOf = (t) => (t === 'cash' ? 'cash' : t === 'mobile_banking' || t === 'wallet' ? 'mobile' : 'bank')
+    const liveAccounts = accounts.filter((a) => a.status !== 'archived')
+    const personalAccounts = liveAccounts.filter((a) => a.scope === 'personal')
+    const accountBalances = { cash: 0, bank: 0, mobile: 0, total: 0 }
+    personalAccounts.forEach((a) => {
+      const v = Number(a.balance) || 0
+      accountBalances[groupOf(a.type)] += v
+      accountBalances.total += v
+    })
+    const businessAccountsByBiz = {}
+    liveAccounts.filter((a) => a.scope === 'business').forEach((a) => {
+      businessAccountsByBiz[a.businessId || a.scope] =
+        (businessAccountsByBiz[a.businessId || a.scope] || 0) + (Number(a.balance) || 0)
+    })
+
+    // assets flagged `dynamic` take their value from live account balances
+    const accountAssetValue = (a) => {
+      if (a.dynamic === 'personalAccounts') return accountBalances.total
+      if (a.dynamic === 'businessAccounts') return businessAccountsByBiz[a.businessId] || 0
+      return Number(a.value) || 0
+    }
+
+    const personalAssets = sum(assets.filter((a) => a.scope === 'personal'), accountAssetValue)
+    const businessAssets = sum(assets.filter((a) => a.scope === 'business'), accountAssetValue)
     const personalLiab = sum(liabilities.filter((l) => l.scope === 'personal'), (l) => l.value)
     const businessLiab = sum(liabilities.filter((l) => l.scope === 'business'), (l) => l.value)
 
@@ -63,6 +86,7 @@ export function useFinance(range) {
     return {
       transactions, accounts, assets, liabilities, ledgerEntries, customers, suppliers, businesses,
       personalTxns, businessTxns, pTx, bTx,
+      accountBalances, accountAssetValue,
       income, expense, bIncome, bExpense,
       mIncome, mExpense, mBIncome, mBExpense,
       monthlySavings: mIncome - mExpense,

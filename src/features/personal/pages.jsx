@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Wallet, TrendingUp, TrendingDown, Landmark, Smartphone, Banknote, CreditCard } from 'lucide-react'
+import { Wallet, TrendingUp, TrendingDown, Landmark } from 'lucide-react'
 import { PageHeader } from '../../components/common/PageHeader'
 import { StatCard } from '../../components/common/StatCard'
 import { Card, CardHeader } from '../../components/common/Card'
@@ -9,7 +9,6 @@ import { useChartColors, compactCurrency } from '../../components/charts/chartTh
 import { TransactionItem } from '../../components/common/TransactionItem'
 import { ProgressBar } from '../../components/common/Progress'
 import { Money } from '../../components/common/Money'
-import { Badge } from '../../components/common/Badge'
 import { TransactionLedger } from '../../components/finance/TransactionLedger'
 import { useStore } from '../../context/AppContext'
 import { useFinance } from '../../hooks/useFinance'
@@ -17,8 +16,7 @@ import { formatCurrency, formatDate } from '../../utils/format'
 import { sum, thisMonth, byMonth } from '../../utils/calc'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
 import { cn } from '../../utils/cn'
-
-const typeIcons = { bank: Landmark, cash: Banknote, wallet: Smartphone, card: CreditCard }
+import { accountMeta } from './accounts'
 
 /* ---------------- Personal Overview ---------------- */
 export function PersonalOverview() {
@@ -108,8 +106,8 @@ export function PersonalOverview() {
         <Card>
           <CardHeader title="Accounts at a Glance" action={<Link to="/personal/accounts" className="text-xs font-semibold text-[var(--color-gold)] hover:underline">Details</Link>} />
           <div className="px-5 pb-4 space-y-3">
-            {db.accounts.filter((a) => a.scope === 'personal').map((a) => {
-              const Icon = typeIcons[a.type] || Landmark
+            {db.accounts.filter((a) => a.scope === 'personal' && a.status !== 'archived').map((a) => {
+              const Icon = accountMeta(a.type).icon
               return (
                 <div key={a.id} className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: `${a.color}18`, color: a.color }}>
@@ -117,7 +115,7 @@ export function PersonalOverview() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{a.name}</p>
-                    <p className="text-[0.7rem] text-[var(--text-faint)]">{a.accountNo}</p>
+                    <p className="text-[0.7rem] text-[var(--text-faint)]">{a.accountNo || a.institution || accountMeta(a.type).label}</p>
                   </div>
                   <Money value={a.balance} className="font-semibold" />
                 </div>
@@ -151,53 +149,6 @@ export function ExpensesPage() {
     <div className="fade-up">
       <PageHeader eyebrow="Personal Finance" title="Expense Management" subtitle="Every household outflow, searchable and categorised." />
       <TransactionLedger mode="expense" scope="personal" />
-    </div>
-  )
-}
-
-/* ---------------- Accounts ---------------- */
-export function AccountsPage() {
-  const { db, toast } = useStore()
-  const accounts = db.accounts.filter((a) => a.scope === 'personal')
-  const total = sum(accounts, (a) => a.balance)
-  const typeIconsMap = { bank: Landmark, cash: Banknote, wallet: Smartphone, card: CreditCard }
-
-  return (
-    <div className="space-y-5 fade-up">
-      <PageHeader
-        eyebrow="Personal Finance"
-        title="Accounts & Wallets"
-        subtitle="All personal cash, bank and wallet balances."
-        actions={<button className="btn btn-outline" onClick={() => toast('Account linking is a backend feature — demo accounts are fixed.', 'info')}>Link account</button>}
-      />
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard label="Total Balance" value={total} icon={Wallet} tone="heritage" sub={`${accounts.length} accounts`} />
-        {accounts.map((a) => {
-          const Icon = typeIconsMap[a.type] || Landmark
-          return (
-            <Card key={a.id} className="p-4 card-hover">
-              <div className="flex items-center gap-2.5 mb-3">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: `${a.color}1c`, color: a.color }}>
-                  <Icon size={16} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate">{a.name}</p>
-                  <p className="text-[0.65rem] text-[var(--text-faint)]">{a.accountNo}</p>
-                </div>
-              </div>
-              <Money value={a.balance} className="text-lg font-bold" />
-              <Badge tone="sand" className="mt-2 capitalize">{a.type}</Badge>
-            </Card>
-          )
-        })}
-      </div>
-      <Card>
-        <CardHeader title="Account Activity" subtitle="Recent ledger entries touching your accounts" />
-        <div className="px-5 pb-3">
-          {db.transactions.filter((t) => t.scope === 'personal' && accounts.some((a) => a.id === t.accountId)).slice(0, 10)
-            .map((t) => <TransactionItem key={t.id} txn={t} />)}
-        </div>
-      </Card>
     </div>
   )
 }

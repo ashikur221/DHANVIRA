@@ -41,7 +41,7 @@ export function TransactionForm({ open, onClose, onSubmit, initial, mode = 'expe
     ? (isIncome ? categories.businessIncome : ['Inventory Purchase', 'Salaries', 'Rent & Utilities', 'Logistics', 'Marketing', 'Miscellaneous'])
     : (isIncome ? categories.income : categories.expense.filter((c) => !['Inventory Purchase', 'Salaries', 'Rent & Utilities', 'Logistics', 'Marketing'].includes(c)))
 
-  const accounts = db.accounts.filter((a) => !scope || a.scope === scope || !a.scope)
+  const accounts = db.accounts.filter((a) => a.status !== 'archived' && (!scope || a.scope === scope || !a.scope))
 
   const submit = (data) => {
     const amount = Number(data.amount)

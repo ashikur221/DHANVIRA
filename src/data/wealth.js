@@ -1,7 +1,7 @@
 // Assets & liabilities. estimated = true for non-cash valuations.
 export const assets = [
   // personal
-  { id: 'ast-1', name: 'Cash & Bank Balances', category: 'Cash & Bank', scope: 'personal', value: 648550, estimated: false, note: 'DBBL + City Bank + cash + bKash' },
+  { id: 'ast-1', name: 'Cash & Bank Balances', category: 'Cash & Bank', scope: 'personal', value: 648550, estimated: false, dynamic: 'personalAccounts', note: 'Live — synced from Accounts & Wallets' },
   { id: 'ast-2', name: 'Fixed Deposits', category: 'Bank Deposits', scope: 'personal', value: 300000, estimated: false },
   { id: 'ast-3', name: 'Gold & Jewellery', category: 'Gold & Jewellery', scope: 'personal', value: 450000, estimated: true, note: 'Family ornaments, estimated at current rates' },
   { id: 'ast-4', name: 'Residential Property — Gulshan, Dhaka', category: 'Property', scope: 'personal', value: 6200000, estimated: true },
@@ -11,11 +11,11 @@ export const assets = [
   { id: 'ast-7', name: 'Sharma Textiles — Inventory', category: 'Business Inventory', scope: 'business', businessId: 'biz-sharma', value: 520000, estimated: true },
   { id: 'ast-8', name: 'Sharma Textiles — Equipment & Fixtures', category: 'Business Equipment', scope: 'business', businessId: 'biz-sharma', value: 320000, estimated: true },
   { id: 'ast-9', name: 'Sharma Textiles — Receivables', category: 'Receivables', scope: 'business', businessId: 'biz-sharma', value: 305000, estimated: false },
-  { id: 'ast-10', name: 'Sharma Textiles — Bank Balance', category: 'Business Cash', scope: 'business', businessId: 'biz-sharma', value: 120000, estimated: false },
+  { id: 'ast-10', name: 'Sharma Textiles — Bank Balance', category: 'Business Cash', scope: 'business', businessId: 'biz-sharma', value: 120000, estimated: false, dynamic: 'businessAccounts' },
   { id: 'ast-11', name: 'Padma Agro — Inventory', category: 'Business Inventory', scope: 'business', businessId: 'biz-agro', value: 240000, estimated: true },
   { id: 'ast-12', name: 'Padma Agro — Equipment', category: 'Business Equipment', scope: 'business', businessId: 'biz-agro', value: 140000, estimated: true },
   { id: 'ast-13', name: 'Padma Agro — Receivables', category: 'Receivables', scope: 'business', businessId: 'biz-agro', value: 172000, estimated: false },
-  { id: 'ast-14', name: 'Padma Agro — Bank Balance', category: 'Business Cash', scope: 'business', businessId: 'biz-agro', value: 60000, estimated: false },
+  { id: 'ast-14', name: 'Padma Agro — Bank Balance', category: 'Business Cash', scope: 'business', businessId: 'biz-agro', value: 60000, estimated: false, dynamic: 'businessAccounts' },
 ]
 
 export const liabilities = [

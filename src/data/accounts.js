@@ -2,13 +2,15 @@ export const accounts = [
   {
     id: 'acc-hdfc',
     name: 'Dutch-Bangla Bank — Savings',
-    type: 'bank',
+    type: 'savings',
     scope: 'personal',
     institution: 'Dutch-Bangla Bank',
     accountNo: '•••• 4821',
     balance: 482300,
     currency: 'BDT',
     color: '#123d32',
+    status: 'active',
+    description: 'Primary salary and savings account',
   },
   {
     id: 'acc-icici',
@@ -20,6 +22,8 @@ export const accounts = [
     balance: 115000,
     currency: 'BDT',
     color: '#6e2635',
+    status: 'active',
+    description: 'Everyday current account',
   },
   {
     id: 'acc-cash',
@@ -30,21 +34,25 @@ export const accounts = [
     balance: 38500,
     currency: 'BDT',
     color: '#c5a15b',
+    status: 'active',
+    description: 'Physical cash at home',
   },
   {
     id: 'acc-paytm',
     name: 'bKash Wallet',
-    type: 'wallet',
+    type: 'mobile_banking',
     scope: 'personal',
     institution: 'bKash',
     balance: 12750,
     currency: 'BDT',
     color: '#3d5a80',
+    status: 'active',
+    description: 'Mobile banking wallet',
   },
   {
     id: 'acc-sharma',
     name: 'Sharma Textiles — Current A/c',
-    type: 'bank',
+    type: 'business',
     scope: 'business',
     businessId: 'biz-sharma',
     institution: 'BRAC Bank',
@@ -52,11 +60,13 @@ export const accounts = [
     balance: 120000,
     currency: 'BDT',
     color: '#123d32',
+    status: 'active',
+    description: 'Business current account',
   },
   {
     id: 'acc-agro',
     name: 'Padma Agro — Savings A/c',
-    type: 'bank',
+    type: 'business',
     scope: 'business',
     businessId: 'biz-agro',
     institution: 'Eastern Bank',
@@ -64,12 +74,35 @@ export const accounts = [
     balance: 60000,
     currency: 'BDT',
     color: '#9a6b1f',
+    status: 'active',
+    description: 'Agro venture savings account',
   },
 ]
 
+// Canonical account types for manual accounts.
+// Legacy keys (wallet, card) are kept so older stored data still resolves.
 export const accountTypes = {
+  mobile_banking: { label: 'Mobile Banking', icon: 'smartphone' },
   bank: { label: 'Bank Account', icon: 'landmark' },
   cash: { label: 'Cash', icon: 'banknote' },
+  savings: { label: 'Savings Account', icon: 'piggy-bank' },
+  business: { label: 'Business Account', icon: 'briefcase' },
+  other: { label: 'Other', icon: 'more-horizontal' },
   wallet: { label: 'Mobile Wallet', icon: 'smartphone' },
-  card: { label: 'Credit/Debit Card', icon: 'credit-card' },
+  card: { label: 'Card', icon: 'credit-card' },
 }
+
+export const providerSuggestions = [
+  'bKash',
+  'Rocket',
+  'Nagad',
+  'Dutch-Bangla Bank',
+  'City Bank',
+  'BRAC Bank',
+  'Eastern Bank',
+  'Prime Bank',
+  'Standard Chartered',
+  'Home safe',
+]
+
+export const accountCurrencies = ['BDT', 'USD', 'EUR', 'INR', 'GBP']

@@ -1,7 +1,10 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
+import { AuthPage } from '../features/auth/AuthPage'
 import { Dashboard } from '../features/dashboard/Dashboard'
-import { PersonalOverview, IncomePage, ExpensesPage, AccountsPage, BudgetsPage } from '../features/personal/pages'
+import { PersonalOverview, IncomePage, ExpensesPage, BudgetsPage } from '../features/personal/pages'
+import { AccountsPage } from '../features/personal/accounts'
+import { CashPage } from '../features/personal/cash'
 import { BusinessOverview, BusinessesPage, SalesPage, PurchasesPage, BusinessReportsPage } from '../features/business/pages'
 import { CustomersPage, SuppliersPage, ReceivablesPage, PayablesPage } from '../features/business/parties'
 import { BahiKhata } from '../features/bahi-khata/BahiKhata'
@@ -11,8 +14,11 @@ import { ReportsPage } from '../features/reports/ReportsPage'
 import { FamilyPage } from '../features/family/FamilyPage'
 import { AlertsPage } from '../features/alerts/AlertsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
+import { TasksPage } from '../features/tasks/TasksPage'
+import { VaultPage } from '../features/vault/VaultPage'
 
 export const router = createBrowserRouter([
+  { path: '/login', element: <AuthPage /> },
   {
     path: '/',
     element: <AppLayout />,
@@ -22,6 +28,7 @@ export const router = createBrowserRouter([
       { path: 'personal/income', element: <IncomePage /> },
       { path: 'personal/expenses', element: <ExpensesPage /> },
       { path: 'personal/accounts', element: <AccountsPage /> },
+      { path: 'personal/cash', element: <CashPage /> },
       { path: 'personal/budgets', element: <BudgetsPage /> },
       { path: 'business', element: <BusinessOverview /> },
       { path: 'business/businesses', element: <BusinessesPage /> },
@@ -38,6 +45,8 @@ export const router = createBrowserRouter([
       { path: 'reports', element: <ReportsPage /> },
       { path: 'family', element: <FamilyPage /> },
       { path: 'alerts', element: <AlertsPage /> },
+      { path: 'tasks', element: <TasksPage /> },
+      { path: 'vault', element: <VaultPage /> },
       { path: 'settings', element: <SettingsPage /> },
     ],
   },

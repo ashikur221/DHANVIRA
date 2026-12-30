@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Wallet, Landmark, BookOpenText, TrendingUp,
   Target, BarChart3, Users, Bell, Settings, Building2, ShoppingBag,
   HandCoins, Truck, UserRound, Factory, Receipt, FileBarChart,
-  ChevronDown, Landmark as BankIcon, PieChart, ScrollText,
+  ChevronDown, Landmark as BankIcon, PieChart, ScrollText, ListTodo, ShieldCheck, Banknote,
 } from 'lucide-react'
 import { useState } from 'react'
 import { useStore } from '../../context/AppContext'
@@ -17,6 +17,7 @@ const groups = [
       { to: '/personal/income', label: 'Income', icon: HandCoins },
       { to: '/personal/expenses', label: 'Expenses', icon: Receipt },
       { to: '/personal/accounts', label: 'Accounts & Wallets', icon: BankIcon },
+      { to: '/personal/cash', label: 'Cash in Hand', icon: Banknote },
       { to: '/personal/budgets', label: 'Budget', icon: PieChart },
     ],
   },
@@ -44,6 +45,8 @@ const singles = [
   { to: '/reports', label: 'Reports & Analytics', icon: BarChart3 },
   { to: '/family', label: 'Family', icon: Users },
   { to: '/alerts', label: 'Smart Alerts', icon: Bell },
+  { to: '/tasks', label: 'Notebook', icon: ListTodo },
+  { to: '/vault', label: 'Secure Vault', icon: ShieldCheck },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 

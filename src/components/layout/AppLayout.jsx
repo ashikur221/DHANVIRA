@@ -1,10 +1,18 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, Navigate } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Topbar, MobileDrawer } from './Topbar'
 import { MobileNav } from './MobileNav'
 import { Toasts } from '../common/Toasts'
+import { useStore } from '../../context/AppContext'
 
 export function AppLayout() {
+  const { apiEnabled, session, authReady } = useStore()
+  if (apiEnabled && !authReady) {
+    return <div className="min-h-screen flex items-center justify-center text-sm text-[var(--text-faint)]">Loading…</div>
+  }
+  if (apiEnabled && !session?.accessToken) {
+    return <Navigate to="/login" replace />
+  }
   return (
     <div className="min-h-screen flex">
       <Sidebar className="no-print" />

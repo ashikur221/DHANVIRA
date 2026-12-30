@@ -22,6 +22,7 @@ const categoryTones = {
   EMI: 'burgundy', Rent: 'burgundy', Insurance: 'burgundy',
   'Inventory Purchase': 'burgundy', Salaries: 'burgundy', 'Rent & Utilities': 'burgundy',
   Logistics: 'burgundy', Marketing: 'burgundy', 'Miscellaneous': 'sand', Investments: 'amber',
+  Deposit: 'emerald', Transfer: 'blue', Withdrawal: 'amber', 'Balance Adjustment': 'sand',
 }
 
 export function CategoryBadge({ category }) {
