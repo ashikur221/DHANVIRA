@@ -18,11 +18,11 @@ export const COLLECTIONS = new Set([
 // GET /data/sync/dump — full db dump for the user
 async function syncGet(req, res) {
   try {
-    const docs = await Record.find({ userId: req.userId }).select('collection docId data -_id').lean()
+    const docs = await Record.find({ userId: req.userId }).select('coll docId data -_id').lean()
     const db = {}
-    docs.forEach(({ collection, docId, data }) => {
-      if (!db[collection]) db[collection] = collection === 'settings' ? data : []
-      if (collection !== 'settings') db[collection].push(data)
+    docs.forEach(({ coll, docId, data }) => {
+      if (!db[coll]) db[coll] = coll === 'settings' ? data : []
+      if (coll !== 'settings') db[coll].push(data)
     })
     res.json(db)
   } catch {
@@ -39,16 +39,16 @@ async function syncPut(req, res) {
       return res.status(400).json({ error: 'db object required' })
     }
     const docs = []
-    for (const [collection, value] of Object.entries(payload)) {
-      if (!COLLECTIONS.has(collection)) continue
-      if (collection === 'settings') {
-        docs.push({ userId: req.userId, collection, docId: 'settings', data: value })
+    for (const [coll, value] of Object.entries(payload)) {
+      if (!COLLECTIONS.has(coll)) continue
+      if (coll === 'settings') {
+        docs.push({ userId: req.userId, coll, docId: 'settings', data: value })
         continue
       }
       if (!Array.isArray(value)) continue
       value.forEach((item) => {
         const docId = item?.id != null ? String(item.id) : null
-        if (docId != null) docs.push({ userId: req.userId, collection, docId, data: item })
+        if (docId != null) docs.push({ userId: req.userId, coll, docId, data: item })
       })
     }
     await Record.deleteMany({ userId: req.userId })
@@ -72,7 +72,7 @@ const checkCollection = (req, res, next) => {
 // GET /data/:collection — list docs for the user
 async function list(req, res) {
   try {
-    const docs = await Record.find({ userId: req.userId, collection: req.params.collection })
+    const docs = await Record.find({ userId: req.userId, coll: req.params.collection })
       .select('docId data -_id')
       .lean()
     if (req.params.collection === 'settings') {
@@ -94,7 +94,7 @@ async function upsert(req, res) {
       return res.status(400).json({ error: 'data object required' })
     }
     await Record.findOneAndUpdate(
-      { userId: req.userId, collection: req.params.collection, docId: req.params.docId },
+      { userId: req.userId, coll: req.params.collection, docId: req.params.docId },
       { $set: { data } },
       { upsert: true, new: true }
     )
@@ -110,7 +110,7 @@ async function remove(req, res) {
   try {
     await Record.deleteOne({
       userId: req.userId,
-      collection: req.params.collection,
+      coll: req.params.collection,
       docId: req.params.docId,
     })
     res.json({ ok: true })

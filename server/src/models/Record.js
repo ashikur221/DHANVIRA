@@ -5,13 +5,13 @@ import mongoose from 'mongoose'
 const recordSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    collection: { type: String, required: true, index: true },
+    coll: { type: String, required: true, index: true },
     docId: { type: String, required: true },
     data: { type: mongoose.Schema.Types.Mixed, required: true },
   },
   { timestamps: true }
 )
 
-recordSchema.index({ userId: 1, collection: 1, docId: 1 }, { unique: true })
+recordSchema.index({ userId: 1, coll: 1, docId: 1 }, { unique: true })
 
 export const Record = mongoose.model('Record', recordSchema)
